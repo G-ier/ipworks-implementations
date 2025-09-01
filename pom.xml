@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.ipworksdemo</groupId>
+  <artifactId>ipworks-demo</artifactId>
+  <packaging>jar</packaging>
+  <version>1.1-SNAPSHOT</version>
+  <name>ipworks-demo</name>
+  <url>http://maven.apache.org</url>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>3.8.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.nsoftware</groupId>
+      <artifactId>ipworks</artifactId>
+      <version>23.0</version>
+      <scope>system</scope>
+      <systemPath>/Applications/IPWorks 2024 Java Edition/lib/ipworks.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.nsoftware</groupId>
+      <artifactId>ipworkszip</artifactId>
+      <version>24.0</version>
+      <scope>system</scope>
+      <systemPath>/Applications/IPWorks ZIP 2024 Java Edition/lib/ipworkszip.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.nsoftware</groupId>
+      <artifactId>ipworksssh</artifactId>
+      <version>24.0</version>
+      <scope>system</scope>
+      <systemPath>/Applications/IPWorks SSH 2024 Java Edition/lib/ipworksssh.jar</systemPath>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <includeProjectDependencies>true</includeProjectDependencies>
+          <classpathScope>runtime</classpathScope>
+          <additionalClasspathElements>
+            <additionalClasspathElement>/Applications/IPWorks 2024 Java Edition/lib/ipworks.jar</additionalClasspathElement>
+            <additionalClasspathElement>/Applications/IPWorks ZIP 2024 Java Edition/lib/ipworkszip.jar</additionalClasspathElement>
+            <additionalClasspathElement>/Applications/IPWorks SSH 2024 Java Edition/lib/ipworksssh.jar</additionalClasspathElement>
+          </additionalClasspathElements>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
